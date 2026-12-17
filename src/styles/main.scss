@@ -1,0 +1,25 @@
+@use 'variables' as *;
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  // US #3 : la page doit rester lisible à partir de 1024 px de large
+  min-width: $min-width;
+  font-family: $font-main;
+  color: $black;
+  background-color: $white;
+}
+
+img {
+  display: block;
+}
+
+ul {
+  list-style: none;
+}

@@ -1,0 +1,35 @@
+@use '../styles/variables' as *;
+
+.sidebar {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  width: $sidebar-width;
+  background-color: $black;
+
+  &__list {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+  }
+
+  &__icon {
+    width: 64px;
+    height: 64px;
+  }
+
+  // Texte vertical, lu de bas en haut
+  &__copyright {
+    position: absolute;
+    bottom: 59px;
+    left: 50%;
+    color: $white;
+    font-size: 12px;
+    font-weight: 500;
+    white-space: nowrap;
+    transform: translateX(-50%) rotate(180deg);
+    writing-mode: vertical-rl;
+  }
+}
