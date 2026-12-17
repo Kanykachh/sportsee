@@ -1,0 +1,51 @@
+@use '../styles/variables' as *;
+
+.activity-chart {
+  height: 320px;
+  padding: 24px 24px 0 32px;
+  border-radius: $radius;
+  background-color: $grey-light;
+
+  &__header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 64px;
+  }
+
+  &__title {
+    color: $title-chart;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  &__legend {
+    display: flex;
+    gap: 32px;
+  }
+
+  &__legend-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    color: $grey-text;
+    font-size: 14px;
+    font-weight: 500;
+
+    // Pastille de couleur devant le texte
+    &::before {
+      content: '';
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+    }
+
+    &--kilogram::before {
+      background-color: $dark;
+    }
+
+    &--calories::before {
+      background-color: $red-chart;
+    }
+  }
+}

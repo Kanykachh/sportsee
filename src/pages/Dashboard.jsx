@@ -3,6 +3,7 @@ import { useUserData } from '../hooks/useUserData.js'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import KeyDataCard from '../components/KeyDataCard.jsx'
+import ActivityChart from '../components/ActivityChart.jsx'
 import caloriesIcon from '../assets/icon-calories.svg'
 import proteinIcon from '../assets/icon-protein.svg'
 import carbsIcon from '../assets/icon-carbs.svg'
@@ -44,7 +45,9 @@ function Dashboard({ userId }) {
       <p className="dashboard__subtitle">Félicitation ! Vous avez explosé vos objectifs hier 👏</p>
 
       <div className="dashboard__content">
-        <div className="dashboard__charts" />
+        <div className="dashboard__charts">
+          <ActivityChart data={data.activity} />
+        </div>
         <div className="dashboard__key-data">
           {data.user.keyData.map((item) => (
             <KeyDataCard
