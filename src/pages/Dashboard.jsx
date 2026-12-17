@@ -6,6 +6,7 @@ import KeyDataCard from '../components/KeyDataCard.jsx'
 import ActivityChart from '../components/ActivityChart.jsx'
 import AverageSessionsChart from '../components/AverageSessionsChart.jsx'
 import PerformanceChart from '../components/PerformanceChart.jsx'
+import ScoreChart from '../components/ScoreChart.jsx'
 import caloriesIcon from '../assets/icon-calories.svg'
 import proteinIcon from '../assets/icon-protein.svg'
 import carbsIcon from '../assets/icon-carbs.svg'
@@ -52,6 +53,7 @@ function Dashboard({ userId }) {
           <div className="dashboard__small-charts">
             <AverageSessionsChart data={data.averageSessions} />
             <PerformanceChart data={data.performance} />
+            <ScoreChart score={data.user.score} />
           </div>
         </div>
         <div className="dashboard__key-data">

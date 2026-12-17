@@ -1,0 +1,43 @@
+@use '../styles/variables' as *;
+
+.score-chart {
+  position: relative;
+  height: 263px;
+  border-radius: $radius;
+  background-color: $grey-light;
+
+  &__title {
+    position: absolute;
+    top: 24px;
+    left: 30px;
+    color: $title-chart;
+    font-size: 15px;
+    font-weight: 500;
+  }
+
+  // Centré dans le bloc, sous l'arc (le graphique a un fond transparent)
+  &__center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 160px;
+    height: 160px;
+    border-radius: 50%;
+    background-color: $white;
+    color: $grey-text;
+    font-size: 16px;
+    font-weight: 500;
+    line-height: 26px;
+    text-align: center;
+    transform: translate(-50%, -50%);
+  }
+
+  &__percentage {
+    color: $dark;
+    font-size: 26px;
+    font-weight: 700;
+  }
+}
