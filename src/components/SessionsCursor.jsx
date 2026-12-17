@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { Rectangle } from 'recharts'
+import { CHART_COLORS } from '../styles/chartColors.js'
 
 /**
  * Zone assombrie à droite du point survolé (effet de la maquette).
@@ -23,7 +24,7 @@ function SessionsCursor({ points, width, height }) {
       y={0}
       width={width}
       height={height * 2}
-      fill="#000000"
+      fill={CHART_COLORS.black}
       fillOpacity={0.1}
     />
   )

@@ -9,16 +9,8 @@ import {
   Tooltip,
 } from 'recharts'
 import ActivityTooltip from './ActivityTooltip.jsx'
+import { CHART_COLORS } from '../styles/chartColors.js'
 import './ActivityChart.scss'
-
-// Couleurs de la maquette (Recharts attend des couleurs en JavaScript)
-const COLORS = {
-  kilogram: '#282d30',
-  calories: '#e60000',
-  grid: '#dedede',
-  axisText: '#9b9eac',
-  cursor: 'rgba(196, 196, 196, 0.5)',
-}
 
 /**
  * Graphique en barres de l'activité quotidienne : poids et calories par jour (US #11).
@@ -43,12 +35,12 @@ function ActivityChart({ data }) {
 
       <ResponsiveContainer width="100%" height={200}>
         <BarChart data={data} barGap={8} margin={{ top: 0, right: 0, bottom: 0, left: 0 }}>
-          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={COLORS.grid} />
+          <CartesianGrid strokeDasharray="3 3" vertical={false} stroke={CHART_COLORS.grid} />
           <XAxis
             dataKey="day"
             tickLine={false}
-            stroke={COLORS.grid}
-            tick={{ fill: COLORS.axisText, fontSize: 14 }}
+            stroke={CHART_COLORS.grid}
+            tick={{ fill: CHART_COLORS.axisText, fontSize: 14 }}
             tickMargin={16}
           />
           <YAxis
@@ -60,22 +52,22 @@ function ActivityChart({ data }) {
             tickCount={3}
             axisLine={false}
             tickLine={false}
-            tick={{ fill: COLORS.axisText, fontSize: 14 }}
+            tick={{ fill: CHART_COLORS.axisText, fontSize: 14 }}
             tickMargin={30}
           />
           <YAxis yAxisId="calories" dataKey="calories" hide domain={[0, 'dataMax + 50']} />
-          <Tooltip content={<ActivityTooltip />} cursor={{ fill: COLORS.cursor }} offset={30} />
+          <Tooltip content={<ActivityTooltip />} cursor={{ fill: CHART_COLORS.cursor }} offset={30} />
           <Bar
             yAxisId="kilogram"
             dataKey="kilogram"
-            fill={COLORS.kilogram}
+            fill={CHART_COLORS.dark}
             barSize={7}
             radius={[3, 3, 0, 0]}
           />
           <Bar
             yAxisId="calories"
             dataKey="calories"
-            fill={COLORS.calories}
+            fill={CHART_COLORS.redBars}
             barSize={7}
             radius={[3, 3, 0, 0]}
           />

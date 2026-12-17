@@ -19,7 +19,7 @@ function ActivityTooltip({ active, payload }) {
   return (
     <div className="activity-tooltip">
       <p>{kilogram}kg</p>
-      <p>{calories}Kcal</p>
+      <p>{calories}kCal</p>
     </div>
   )
 }

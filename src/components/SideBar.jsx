@@ -22,7 +22,8 @@ function SideBar() {
       <ul className="sidebar__list">
         {ACTIVITIES.map(({ label, icon }) => (
           <li key={label}>
-            <img className="sidebar__icon" src={icon} alt={label} />
+            {/* alt vide : icônes décoratives, sans action pour l'instant */}
+            <img className="sidebar__icon" src={icon} alt="" />
           </li>
         ))}
       </ul>

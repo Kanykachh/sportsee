@@ -25,7 +25,7 @@ const KEY_DATA_ICONS = {
  * Tableau de bord d'un utilisateur : salutation, graphiques et chiffres clés.
  * Trois états : chargement, erreur, données affichées.
  * @param {Object} props
- * @param {number} props.userId - id de l'utilisateur à afficher
+ * @param {number|null} props.userId - id de l'utilisateur à afficher (null si invalide)
  */
 function Dashboard({ userId }) {
   const { data, isLoading, error } = useUserData(userId)
@@ -45,7 +45,7 @@ function Dashboard({ userId }) {
       <h1 className="dashboard__title">
         Bonjour <span className="dashboard__name">{data.user.firstName}</span>
       </h1>
-      <p className="dashboard__subtitle">Félicitation ! Vous avez explosé vos objectifs hier 👏</p>
+      <p className="dashboard__subtitle">Félicitations ! Vous avez explosé vos objectifs hier 👏</p>
 
       <div className="dashboard__content">
         <div className="dashboard__charts">
@@ -73,7 +73,8 @@ function Dashboard({ userId }) {
 }
 
 Dashboard.propTypes = {
-  userId: PropTypes.number.isRequired,
+  // Pas isRequired : null signifie « id invalide », géré par un message d'erreur
+  userId: PropTypes.number,
 }
 
 export default Dashboard

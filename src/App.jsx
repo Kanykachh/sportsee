@@ -4,13 +4,13 @@ import Dashboard from './pages/Dashboard.jsx'
 import { getUserIdFromUrl } from './utils/getUserIdFromUrl.js'
 import './App.scss'
 
-const userId = getUserIdFromUrl()
-
 /**
  * Structure de la page : bandeau en haut, barre verticale à gauche,
  * tableau de bord à droite.
  */
 function App() {
+  const userId = getUserIdFromUrl()
+
   return (
     <div className="app">
       <Header />

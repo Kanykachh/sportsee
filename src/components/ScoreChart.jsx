@@ -1,5 +1,6 @@
 import PropTypes from 'prop-types'
 import { ResponsiveContainer, RadialBarChart, RadialBar, PolarAngleAxis } from 'recharts'
+import { CHART_COLORS } from '../styles/chartColors.js'
 import './ScoreChart.scss'
 
 /**
@@ -39,7 +40,7 @@ function ScoreChart({ score }) {
         >
           {/* Échelle de 0 à 100 : sans elle, l'arc ferait toujours un tour complet */}
           <PolarAngleAxis type="number" domain={[0, 100]} tick={false} />
-          <RadialBar dataKey="value" fill="#ff0000" cornerRadius={5} />
+          <RadialBar dataKey="value" fill={CHART_COLORS.redScore} cornerRadius={5} />
         </RadialBarChart>
       </ResponsiveContainer>
     </section>

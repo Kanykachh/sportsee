@@ -14,7 +14,7 @@ import {
 
 /**
  * Charge et formate toutes les données du tableau de bord d'un utilisateur.
- * @param {number} userId
+ * @param {number|null} userId - null si l'id de l'URL est invalide
  * @returns {{
  *   data: { user: Object, activity: Array, averageSessions: Array, performance: Array } | null,
  *   isLoading: boolean,
@@ -30,6 +30,11 @@ export function useUserData(userId) {
 
     async function loadData() {
       try {
+        // Id absent ou invalide dans l'URL : inutile d'appeler l'API
+        if (userId === null) {
+          throw new Error("Identifiant d'utilisateur invalide")
+        }
+
         // Les 4 appels partent en même temps ; on attend qu'ils soient tous terminés
         const [user, activity, averageSessions, performance] = await Promise.all([
           getUser(userId),
@@ -51,6 +56,9 @@ export function useUserData(userId) {
           })
         }
       } catch (error) {
+        // Pour le développeur : la vraie cause (404, API éteinte...) ;
+        // l'utilisateur, lui, voit un message simple
+        console.error(error)
         if (!ignore) {
           setState({ data: null, isLoading: false, error })
         }

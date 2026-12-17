@@ -17,6 +17,10 @@ async function fetchData(path) {
   }
 
   const json = await response.json()
+
+  if (!json?.data) {
+    throw new Error(`Réponse sans données sur ${path}`)
+  }
   return json.data
 }
 

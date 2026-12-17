@@ -2,6 +2,7 @@ import PropTypes from 'prop-types'
 import { ResponsiveContainer, LineChart, Line, XAxis, YAxis, Tooltip } from 'recharts'
 import SessionsTooltip from './SessionsTooltip.jsx'
 import SessionsCursor from './SessionsCursor.jsx'
+import { CHART_COLORS } from '../styles/chartColors.js'
 import './AverageSessionsChart.scss'
 
 /**
@@ -21,15 +22,15 @@ function AverageSessionsChart({ data }) {
           {/* Dégradé de la courbe : plus transparente à gauche, comme sur la maquette */}
           <defs>
             <linearGradient id="sessionsLine" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#ffffff" stopOpacity={0.4} />
-              <stop offset="100%" stopColor="#ffffff" stopOpacity={1} />
+              <stop offset="0%" stopColor={CHART_COLORS.white} stopOpacity={0.4} />
+              <stop offset="100%" stopColor={CHART_COLORS.white} stopOpacity={1} />
             </linearGradient>
           </defs>
           <XAxis
             dataKey="day"
             axisLine={false}
             tickLine={false}
-            tick={{ fill: 'rgba(255, 255, 255, 0.5)', fontSize: 12 }}
+            tick={{ fill: CHART_COLORS.whiteTransparent, fontSize: 12 }}
             padding={{ left: 14, right: 14 }}
           />
           {/* Axe caché : il sert seulement à garder de la marge au-dessus de la courbe */}
@@ -41,7 +42,7 @@ function AverageSessionsChart({ data }) {
             stroke="url(#sessionsLine)"
             strokeWidth={2}
             dot={false}
-            activeDot={{ r: 4, fill: '#ffffff', stroke: 'rgba(255, 255, 255, 0.3)', strokeWidth: 8 }}
+            activeDot={{ r: 4, fill: CHART_COLORS.white, stroke: 'rgba(255, 255, 255, 0.3)', strokeWidth: 8 }}
           />
         </LineChart>
       </ResponsiveContainer>

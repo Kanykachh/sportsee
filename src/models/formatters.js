@@ -29,6 +29,8 @@ const KEY_DATA_FIELDS = [
 
 /**
  * Données principales d'un utilisateur.
+ * Les chiffres clés viennent de /user/:id (keyData) : l'US #10 cite
+ * /user/:id/activity, mais cet endpoint ne contient que le poids et les calories par jour.
  * Le score n'a pas le même nom selon l'utilisateur ("todayScore" pour 12,
  * "score" pour 18) : on n'en garde qu'un.
  * @param {Object} raw - réponse brute de /user/:id
@@ -63,8 +65,8 @@ export function formatActivity(raw) {
 
   return sessions.map((session) => ({
     day: new Date(session.day).getUTCDate(),
-    kilogram: session.kilogram,
-    calories: session.calories,
+    kilogram: session.kilogram ?? 0,
+    calories: session.calories ?? 0,
   }))
 }
 
@@ -81,7 +83,7 @@ export function formatAverageSessions(raw) {
 
   return sessions.map((session) => ({
     day: WEEK_DAYS[session.day - 1] ?? String(session.day),
-    sessionLength: session.sessionLength,
+    sessionLength: session.sessionLength ?? 0,
   }))
 }
 
@@ -102,7 +104,7 @@ const PERFORMANCE_ORDER = [
  * nom anglais ("cardio"). On traduit et on remet dans l'ordre de la maquette.
  * Un type inconnu est gardé, à la fin, avec son nom d'origine.
  * @param {Object} raw - réponse brute de /user/:id/performance
- * @returns {Array<{kind: string, value: number}>}
+ * @returns {Array<{label: string, value: number}>}
  */
 export function formatPerformance(raw) {
   const kindNames = raw.kind ?? {}
@@ -110,18 +112,18 @@ export function formatPerformance(raw) {
 
   const performances = values.map((item) => ({
     name: kindNames[item.kind] ?? String(item.kind),
-    value: item.value,
+    value: item.value ?? 0,
   }))
 
   const ordered = PERFORMANCE_ORDER.map(({ kind, label }) => {
     const performance = performances.find((item) => item.name === kind)
-    return performance ? { kind: label, value: performance.value } : null
+    return performance ? { label, value: performance.value } : null
   }).filter(Boolean)
 
   const knownKinds = PERFORMANCE_ORDER.map(({ kind }) => kind)
   const others = performances
     .filter((item) => !knownKinds.includes(item.name))
-    .map((item) => ({ kind: item.name, value: item.value }))
+    .map((item) => ({ label: item.name, value: item.value }))
 
   return [...ordered, ...others]
 }
