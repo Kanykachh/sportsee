@@ -1,0 +1,17 @@
+@use '../styles/variables' as *;
+
+.dashboard {
+  &__title {
+    font-size: 48px;
+    font-weight: 500;
+  }
+
+  &__name {
+    color: $red;
+  }
+
+  &__subtitle {
+    margin-top: 41px;
+    font-size: 18px;
+  }
+}

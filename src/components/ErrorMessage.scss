@@ -1,0 +1,14 @@
+@use '../styles/variables' as *;
+
+.error-message {
+  &__title {
+    color: $red;
+    font-size: 48px;
+    font-weight: 500;
+  }
+
+  &__text {
+    margin-top: 20px;
+    font-size: 18px;
+  }
+}

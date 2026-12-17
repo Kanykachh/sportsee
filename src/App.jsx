@@ -1,6 +1,10 @@
 import Header from './components/Header.jsx'
 import SideBar from './components/SideBar.jsx'
+import Dashboard from './pages/Dashboard.jsx'
+import { getUserIdFromUrl } from './utils/getUserIdFromUrl.js'
 import './App.scss'
+
+const userId = getUserIdFromUrl()
 
 /**
  * Structure de la page : bandeau en haut, barre verticale à gauche,
@@ -13,7 +17,7 @@ function App() {
       <div className="app__body">
         <SideBar />
         <main className="app__content">
-          <h1>Tableau de bord</h1>
+          <Dashboard userId={userId} />
         </main>
       </div>
     </div>

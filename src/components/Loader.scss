@@ -1,0 +1,6 @@
+@use '../styles/variables' as *;
+
+.loader {
+  color: $grey-text;
+  font-size: 18px;
+}
