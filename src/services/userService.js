@@ -4,17 +4,19 @@ import {
   getMockAverageSessions,
   getMockPerformance,
 } from './mockApi.js'
+import { fetchUser, fetchActivity, fetchAverageSessions, fetchPerformance } from './api.js'
 
 // Point d'entrée unique pour les données d'un utilisateur.
-// Les composants appellent ces fonctions et ne savent pas d'où viennent les
-// données : pour l'instant le mock, plus tard l'API réelle.
+// VITE_USE_MOCK=true dans le fichier .env : données simulées.
+// Sinon : API réelle. Les composants ne voient pas la différence.
+const USE_MOCK = import.meta.env.VITE_USE_MOCK === 'true'
 
 /**
  * @param {number} userId
  * @returns {Promise<Object>} infos, score et chiffres clés (données brutes)
  */
 export function getUser(userId) {
-  return getMockUser(userId)
+  return USE_MOCK ? getMockUser(userId) : fetchUser(userId)
 }
 
 /**
@@ -22,7 +24,7 @@ export function getUser(userId) {
  * @returns {Promise<Object>} activité quotidienne (données brutes)
  */
 export function getActivity(userId) {
-  return getMockActivity(userId)
+  return USE_MOCK ? getMockActivity(userId) : fetchActivity(userId)
 }
 
 /**
@@ -30,7 +32,7 @@ export function getActivity(userId) {
  * @returns {Promise<Object>} durée moyenne des sessions (données brutes)
  */
 export function getAverageSessions(userId) {
-  return getMockAverageSessions(userId)
+  return USE_MOCK ? getMockAverageSessions(userId) : fetchAverageSessions(userId)
 }
 
 /**
@@ -38,5 +40,5 @@ export function getAverageSessions(userId) {
  * @returns {Promise<Object>} performances par type d'activité (données brutes)
  */
 export function getPerformance(userId) {
-  return getMockPerformance(userId)
+  return USE_MOCK ? getMockPerformance(userId) : fetchPerformance(userId)
 }
