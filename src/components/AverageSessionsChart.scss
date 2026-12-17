@@ -1,0 +1,21 @@
+@use '../styles/variables' as *;
+
+.sessions-chart {
+  position: relative;
+  height: 263px;
+  border-radius: $radius;
+  // Coupe la zone assombrie du survol aux coins arrondis
+  overflow: hidden;
+  background-color: $red;
+
+  &__title {
+    position: absolute;
+    top: 29px;
+    left: 34px;
+    max-width: 150px;
+    color: rgba(255, 255, 255, 0.5);
+    font-size: 15px;
+    font-weight: 500;
+    line-height: 24px;
+  }
+}

@@ -1,0 +1,9 @@
+@use '../styles/variables' as *;
+
+.sessions-tooltip {
+  padding: 7px;
+  background-color: $white;
+  color: $black;
+  font-size: 8px;
+  font-weight: 500;
+}

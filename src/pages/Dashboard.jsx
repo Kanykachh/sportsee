@@ -4,6 +4,7 @@ import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
 import KeyDataCard from '../components/KeyDataCard.jsx'
 import ActivityChart from '../components/ActivityChart.jsx'
+import AverageSessionsChart from '../components/AverageSessionsChart.jsx'
 import caloriesIcon from '../assets/icon-calories.svg'
 import proteinIcon from '../assets/icon-protein.svg'
 import carbsIcon from '../assets/icon-carbs.svg'
@@ -47,6 +48,9 @@ function Dashboard({ userId }) {
       <div className="dashboard__content">
         <div className="dashboard__charts">
           <ActivityChart data={data.activity} />
+          <div className="dashboard__small-charts">
+            <AverageSessionsChart data={data.averageSessions} />
+          </div>
         </div>
         <div className="dashboard__key-data">
           {data.user.keyData.map((item) => (

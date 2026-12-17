@@ -28,6 +28,19 @@
     }
   }
 
+  &__charts {
+    display: flex;
+    flex-direction: column;
+    gap: $gap;
+  }
+
+  // Les trois petits graphiques sous l'activité, de même largeur
+  &__small-charts {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: $gap;
+  }
+
   &__key-data {
     display: flex;
     flex-direction: column;
