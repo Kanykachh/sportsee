@@ -1,0 +1,30 @@
+@use '../styles/variables' as *;
+
+.key-data-card {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  height: 124px;
+  padding: 0 32px;
+  border-radius: $radius;
+  background-color: $grey-light;
+
+  &__icon {
+    width: 60px;
+    height: 60px;
+    flex-shrink: 0;
+  }
+
+  &__value {
+    color: $dark;
+    font-size: 20px;
+    font-weight: 700;
+  }
+
+  &__label {
+    margin-top: 2px;
+    color: $grey-text;
+    font-size: 14px;
+    font-weight: 500;
+  }
+}

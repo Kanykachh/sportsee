@@ -2,7 +2,20 @@ import PropTypes from 'prop-types'
 import { useUserData } from '../hooks/useUserData.js'
 import Loader from '../components/Loader.jsx'
 import ErrorMessage from '../components/ErrorMessage.jsx'
+import KeyDataCard from '../components/KeyDataCard.jsx'
+import caloriesIcon from '../assets/icon-calories.svg'
+import proteinIcon from '../assets/icon-protein.svg'
+import carbsIcon from '../assets/icon-carbs.svg'
+import fatIcon from '../assets/icon-fat.svg'
 import './Dashboard.scss'
+
+// Icône de chaque chiffre clé, selon le "type" donné par formatUser
+const KEY_DATA_ICONS = {
+  calories: caloriesIcon,
+  protein: proteinIcon,
+  carbs: carbsIcon,
+  fat: fatIcon,
+}
 
 /**
  * Tableau de bord d'un utilisateur : salutation, graphiques et chiffres clés.
@@ -29,6 +42,21 @@ function Dashboard({ userId }) {
         Bonjour <span className="dashboard__name">{data.user.firstName}</span>
       </h1>
       <p className="dashboard__subtitle">Félicitation ! Vous avez explosé vos objectifs hier 👏</p>
+
+      <div className="dashboard__content">
+        <div className="dashboard__charts" />
+        <div className="dashboard__key-data">
+          {data.user.keyData.map((item) => (
+            <KeyDataCard
+              key={item.type}
+              icon={KEY_DATA_ICONS[item.type]}
+              value={item.value}
+              unit={item.unit}
+              label={item.label}
+            />
+          ))}
+        </div>
+      </div>
     </div>
   )
 }

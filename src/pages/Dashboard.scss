@@ -14,4 +14,30 @@
     margin-top: 41px;
     font-size: 18px;
   }
+
+  // Graphiques à gauche, cartes à droite (maquette en 1440 px)
+  &__content {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 258px;
+    gap: $gap;
+    margin-top: 77px;
+
+    // Écran plus étroit (jusqu'à 1024 px) : les cartes passent sous les graphiques
+    @media (max-width: $breakpoint-narrow) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  &__key-data {
+    display: flex;
+    flex-direction: column;
+    gap: 39px;
+
+    // 2 par ligne : à 1024 px, 4 cartes côte à côte seraient trop étroites
+    @media (max-width: $breakpoint-narrow) {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: $gap;
+    }
+  }
 }

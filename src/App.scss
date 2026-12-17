@@ -12,6 +12,13 @@
 
   &__content {
     flex: 1;
+    // min-width: 0 permet au contenu (graphiques) de rétrécir dans le flex
+    min-width: 0;
     padding: 68px 90px 40px 107px;
+
+    // Marges de la maquette trop larges pour un écran de 1024 px
+    @media (max-width: $breakpoint-narrow) {
+      padding: 40px $gap;
+    }
   }
 }

@@ -12,4 +12,7 @@ $font-main: 'Roboto', sans-serif;
 $header-height: 91px;
 $sidebar-width: 117px;
 $min-width: 1024px;
+// En dessous, les cartes ne tiennent plus à droite des graphiques
+$breakpoint-narrow: 1340px;
+$gap: 30px;
 $radius: 5px;
