@@ -1,0 +1,7 @@
+@use '../styles/variables' as *;
+
+.performance-chart {
+  height: 263px;
+  border-radius: $radius;
+  background-color: $dark;
+}
